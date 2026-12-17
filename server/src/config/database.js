@@ -12,12 +12,7 @@ const cfg = {
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'tebalo_desa',
 };
-
-const ssl = process.env.DB_SSL === 'true'
-  ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
-  : undefined;
-
-const rawPool = mysql.createPool({ ...cfg, ssl, waitForConnections: true, connectionLimit: 12, queueLimit: 0, charset: 'utf8mb4', dateStrings: true });
+const rawPool = mysql.createPool({ ...cfg, waitForConnections: true, connectionLimit: 12, queueLimit: 0, charset: 'utf8mb4', dateStrings: true });
 
 function mysqlSql(input) {
   let sql = input;
@@ -99,7 +94,7 @@ export async function initializeDatabase() {
   const name = cfg.database;
   if (!name || name === 'mysql') throw new Error('DB_NAME harus menggunakan nama database project, misalnya tebalo_desa.');
   // Laragon's local root account can create the database. If it already exists, this is harmless.
-  const admin = await mysql.createConnection({ host: cfg.host, port: cfg.port, user: cfg.user, password: cfg.password, ssl, database: 'mysql', charset: 'utf8mb4', dateStrings: true });
+  const admin = await mysql.createConnection({ host: cfg.host, port: cfg.port, user: cfg.user, password: cfg.password, database: 'mysql', charset: 'utf8mb4', dateStrings: true });
   try {
     const safeName = name.replace(/`/g, '``');
     await admin.query(`CREATE DATABASE IF NOT EXISTS \`${safeName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
