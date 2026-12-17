@@ -10,3 +10,7 @@ client/node_modules/
 
 # Kunci Google (jangan di-commit)
 server/google-service-account.json
+
+# File surat yang diunggah (data desa, jangan di-commit)
+server/uploads/*
+!server/uploads/.gitkeep
